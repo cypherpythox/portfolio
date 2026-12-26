@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alex Rivera — Creative Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Dark-themed developer portfolio featuring interactive 3D WebGL experiences, full-stack engineering projects, and smooth scroll choreography."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306070c'/%3E%3Cpath d='M18 46L32 16l14 30h-7l-3-7H28l-3 7h-7zm12.4-13h3.2L32 29l-1.6 4z' fill='%2338bdf8'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <!-- Ambient backdrop -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-glow ambient-glow--cyan"></div>
+      <div class="ambient-glow ambient-glow--indigo"></div>
+      <div class="ambient-grid"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header" id="site-header">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a href="#hero" class="nav__brand" aria-label="Back to top">
+          <span class="nav__monogram" id="nav-monogram">AR</span>
+          <span class="nav__brand-name" id="nav-brand-name">Alex Rivera</span>
+        </a>
+
+        <div class="nav__links" id="nav-links">
+          <a href="#about" class="nav__link" data-nav-link="about">About</a>
+          <a href="#projects" class="nav__link" data-nav-link="projects">Projects</a>
+          <a href="#contact" class="nav__link" data-nav-link="contact">Contact</a>
+        </div>
+
+        <div class="nav__actions">
+          <a href="#contact" class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span id="nav-availability">Available for work</span>
+          </a>
+          <button
+            class="nav__toggle"
+            id="nav-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- HERO: Floating 3D Laptop + Orbiting Skills -->
+      <section class="hero" id="hero" aria-label="Introduction">
+        <div class="hero__stage" id="hero-stage">
+          <canvas id="hero-canvas" aria-hidden="true"></canvas>
+          <div class="skills-orbit-layer" id="skills-orbit-layer" aria-label="Technical skills orbiting the 3D laptop"></div>
+        </div>
+
+        <div class="hero__content container">
+          <div class="hero__copy">
+            <p class="eyebrow" id="hero-eyebrow">
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              <span>Creative Full-Stack Developer</span>
+            </p>
+            <h1 class="hero__title" id="hero-title">
+              Building <span class="text-gradient">interactive</span> software for the modern web.
+            </h1>
+            <p class="hero__subtitle" id="hero-subtitle">
+              I craft resilient full-stack systems, WebGL interfaces, and fluid digital products that feel as fast as they look sharp.
+            </p>
+            <div class="hero__cta">
+              <a href="#projects" class="btn btn--primary">
+                <span>View Projects</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8h9m0 0L8.5 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn--ghost">Get in Touch</a>
+            </div>
+            <p class="hero__hint">
+              <span class="hero__hint-dot" aria-hidden="true"></span>
+              Move your cursor to tilt the 3D laptop &middot; Hover any orbiting skill
+            </p>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll to about section">
+          <span class="scroll-cue__label">Scroll</span>
+          <span class="scroll-cue__track" aria-hidden="true">
+            <span class="scroll-cue__thumb"></span>
+          </span>
+        </a>
+      </section>
+
+      <!-- ABOUT STRIP -->
+      <section class="about section" id="about" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="about__panel glass-panel reveal">
+            <div class="about__intro">
+              <p class="section-label">About</p>
+              <h2 class="about__title" id="about-heading">
+                Engineering clarity with creative depth.
+              </h2>
+              <p class="about__text" id="about-text">
+                From distributed APIs to custom shaders, I bridge systems engineering and tactile interaction design so products scale cleanly and delight users on every frame.
+              </p>
+            </div>
+            <div class="about__metrics" id="about-metrics"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS: 3D Cards That Flip on Scroll -->
+      <section class="projects section" id="projects" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="projects__header reveal">
+            <div>
+              <p class="section-label">Selected Work</p>
+              <h2 class="section-title" id="projects-heading">
+                Projects that <span class="text-gradient">flip on scroll</span>
+              </h2>
+              <p class="section-subtitle">
+                Keep scrolling to turn each card from preview to case study — or click any card to inspect either face anytime.
+              </p>
+            </div>
+
+            <div class="flip-meter" aria-label="Card flip scroll progress">
+              <div class="flip-meter__meta">
+                <span>Scroll Flip</span>
+                <span class="mono" id="flip-meter-pct">0%</span>
+              </div>
+              <div class="flip-meter__track">
+                <div class="flip-meter__fill" id="flip-meter-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="projects__grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT: Interactive 3D Globe -->
+      <section class="contact section" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact__header reveal">
+            <p class="section-label">Contact</p>
+            <h2 class="section-title" id="contact-heading">
+              Let's build something <span class="text-gradient">worldwide</span>
+            </h2>
+            <p class="section-subtitle">
+              Open for select freelance engagements, product engineering roles, and creative collaborations across time zones.
+            </p>
+          </div>
+
+          <div class="contact__layout">
+            <div class="globe-card glass-panel reveal">
+              <div class="globe-card__top">
+                <div class="globe-badge">
+                  <span class="globe-badge__pulse" aria-hidden="true"></span>
+                  <span id="globe-location-label">Bengaluru, IN</span>
+                </div>
+                <span class="globe-coords mono" id="globe-coords-label">12.97° N, 77.59° E</span>
+              </div>
+
+              <div class="globe-stage" id="globe-stage">
+                <canvas id="globe-canvas" aria-label="Interactive 3D globe showing global collaboration hubs"></canvas>
+              </div>
+
+              <div class="globe-card__footer">
+                <span class="globe-drag-hint">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M5.5 3.5L3 6l2.5 2.5M10.5 3.5L13 6l-2.5 2.5M3 6h10M4 11.5h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Drag to spin the globe
+                </span>
+                <span class="mono globe-timezone" id="globe-time">--:-- IST</span>
+              </div>
+            </div>
+
+            <div class="contact-panel glass-panel reveal">
+              <div class="contact-direct">
+                <span class="contact-direct__label">Direct Email</span>
+                <div class="email-row">
+                  <a class="email-row__address mono" id="contact-email" href="mailto:hello@alexrivera.dev">
+                    hello@alexrivera.dev
+                  </a>
+                  <button class="copy-btn" id="copy-email-btn" type="button" aria-label="Copy email address">
+                    <span id="copy-email-label">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <form class="contact-form" id="contact-form" novalidate>
+                <div class="form-field">
+                  <label for="input-name">Name</label>
+                  <input
+                    id="input-name"
+                    name="name"
+                    type="text"
+                    placeholder="Jordan Taylor"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="form-error" data-error-for="name"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="input-email">Email</label>
+                  <input
+                    id="input-email"
+                    name="email"
+                    type="email"
+                    placeholder="jordan@company.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="form-error" data-error-for="email"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="input-message">Project Brief</label>
+                  <textarea
+                    id="input-message"
+                    name="message"
+                    rows="4"
+                    placeholder="Tell me about what you're building, timeline, or goals..."
+                    required
+                  ></textarea>
+                  <span class="form-error" data-error-for="message"></span>
+                </div>
+
+                <button class="btn btn--primary btn--full" id="submit-btn" type="submit">
+                  <span id="submit-btn-label">Send Message</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M14 2L7.5 8.5M14 2l-4.2 12-2.3-5.5L2 6.2 14 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              </form>
+
+              <div class="socials" id="socials-list" aria-label="Social links"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p class="site-footer__copy" id="footer-copy">&copy; 2026 Alex Rivera. Crafted with Three.js &amp; Vite.</p>
+        <a href="#hero" class="back-to-top">
+          <span>Back to top</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 12.5v-9m0 0L4 7.5m4-4l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

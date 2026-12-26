@@ -1,0 +1,48 @@
+:root {
+  /* Core dark palette */
+  --bg-void: #05060b;
+  --bg-elevated: #0a0d16;
+  --bg-surface: rgba(12, 16, 29, 0.72);
+  --bg-surface-strong: rgba(13, 18, 33, 0.92);
+  --bg-input: rgba(7, 10, 19, 0.78);
+
+  /* Borders */
+  --border-subtle: rgba(148, 163, 255, 0.12);
+  --border-hover: rgba(148, 163, 255, 0.26);
+  --border-accent: rgba(56, 189, 248, 0.42);
+
+  /* Text */
+  --text-primary: #eef2ff;
+  --text-secondary: #9aa6c1;
+  --text-muted: #667391;
+
+  /* Accents */
+  --accent-cyan: #38bdf8;
+  --accent-indigo: #818cf8;
+  --accent-violet: #a78bfa;
+  --accent-emerald: #34d399;
+  --accent-danger: #f87171;
+  --gradient-accent: linear-gradient(120deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --container-max: 1240px;
+  --nav-height: 76px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-glow: 0 12px 36px rgba(56, 189, 248, 0.22);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-med: 320ms var(--ease-out);
+}
